@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sun Check</title>
+<style>
+:root{--bg:#fbf8f1;--card:#fff;--ink:#1d1b16;--mut:#6b665b;--line:#e4dfd2;--acc:#d9780b;--pot:#f3d9b4;--blu:#2f6fb0;--grn:#3a8a4b;--blk:#8a857a;--sky:#dcecf8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--card:#1f1c17;--ink:#f1ede3;--mut:#a39d8f;--line:#38342b;--acc:#f0a04b;--pot:#4a3a22;--blu:#6aa7e0;--grn:#6cc17d;--blk:#6d695f;--sky:#1d2a36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15130f;--card:#1f1c17;--ink:#f1ede3;--mut:#a39d8f;--line:#38342b;--acc:#f0a04b;--pot:#4a3a22;--blu:#6aa7e0;--grn:#6cc17d;--blk:#6d695f;--sky:#1d2a36;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:16px;margin:0 0 8px}
+p{margin:6px 0}.m{color:var(--mut);font-size:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{font:inherit;width:100px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#cam{position:relative;aspect-ratio:4/3;background:#222;border-radius:12px;overflow:hidden}
+#cam video{width:100%;height:100%;object-fit:cover}
+#cam .x{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0008}
+#cam .x:after{content:"";position:absolute;left:50%;top:-12px;bottom:-12px;width:2px;margin-left:-1px;background:#fff}
+#hud{position:absolute;left:8px;bottom:8px;background:#000a;color:#fff;padding:4px 8px;border-radius:8px;font-size:14px}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.g button{padding:6px 2px;font-size:12px;line-height:1.2}.g button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.s{font-size:44px;font-weight:700;line-height:1}
+svg{width:100%;height:auto;display:block}
+.lg span{display:inline-block;margin-right:12px;font-size:13px;color:var(--mut)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+#mc{width:160px;border-radius:8px;margin-top:8px}
+</style></head><body><div class="w">
+<h1>☀️ Sun Check</h1>
+<p class="m">Scan the skyline with your phone to estimate how much direct sun a spot gets through the year.</p>
+
+<div class="c"><h2>1. Location</h2>
+<div class="r"><button id="loc">Use my location</button>
+<input id="la" type="number" step="any" placeholder="Lat"><input id="lo" type="number" step="any" placeholder="Lon"></div></div>
+
+<div class="c"><h2>2. Scan the skyline</h2>
+<p class="m">Hold the phone upright and aimed level at the horizon. Tap <b>Auto scan</b>, then turn slowly all the way round, taking about 30 seconds. The app detects the sky and fills in the skyline for you. To fix a direction, tap its box to clear it, then use Mark manually.</p>
+<div id="cam"><video id="v" playsinline muted></video><div class="x"></div><div id="hud">Sensors off</div></div>
+<div class="r" style="margin-top:10px"><button class="p" id="go">Start camera &amp; sensors</button><button class="p" id="au">Auto scan</button><button id="mk">Mark manually</button></div>
+<p class="m" id="msg"></p>
+<p class="m" id="aut" hidden>What the app sees (blue is sky, red line is the skyline):</p><canvas id="mc" hidden></canvas>
+<div class="g" id="g"></div>
+<div class="r" style="margin-top:10px"><button id="ex">Try an example</button><button id="cl">Clear all</button></div></div>
+
+<div class="c" id="res"><h2>3. Result</h2><p class="m" id="hint">Set your location and mark at least 6 directions.</p><div id="out" hidden>
+<div class="r" style="align-items:flex-end"><div class="s" id="sc"></div><div><b id="lb"></b><br><span class="m" id="dt"></span></div></div>
+<h2 style="margin-top:14px">Direct sun hours per day, by month</h2><div id="c1"></div>
+<div class="lg"><span><i style="background:var(--pot)"></i>Possible</span><span><i style="background:var(--acc)"></i>Unblocked</span></div>
+<h2 style="margin-top:14px">Skyline and sun paths</h2><div id="c2"></div>
+<div class="lg"><span><i style="background:var(--acc)"></i>21 Jun</span><span><i style="background:var(--grn)"></i>Equinox</span><span><i style="background:var(--blu)"></i>21 Dec</span><span><i style="background:var(--blk)"></i>Skyline</span></div></div></div>
+<p class="m">Prototype. Clear-sky estimate using the skyline as you see it today (trees in leaf or bare). The compass points to magnetic north and can be a few degrees out. If the camera or sensors don’t start, open this page directly in your phone’s browser.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id),N=18,S=20,R=Math.PI/180;
+let sky=Array(N).fill(null),lat=null,lon=null,head=null,tilt=null;
+const dirs=["N","NE","E","SE","S","SW","W","NW"];
+function sunPos(d){const jd=d/864e5+2440587.5,n=jd-2451545,L=(280.46+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*R,lm=(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))*R,ep=(23.439-4e-7*n)*R,ra=Math.atan2(Math.cos(ep)*Math.sin(lm),Math.cos(lm)),dc=Math.asin(Math.sin(ep)*Math.sin(lm)),gm=((18.697374558+24.06570982441908*n)%24)*15,H=(gm+lon)*R-ra,la=lat*R,el=Math.asin(Math.sin(la)*Math.sin(dc)+Math.cos(la)*Math.cos(dc)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(la)-Math.tan(dc)*Math.cos(la))/R+180;return[(az%360+360)%360,el/R]}
+function hz(az){const m=[];sky.forEach((v,i)=>{if(v!=null)m.push(i)});if(!m.length)return 0;const s=(((az%360)+360)%360)/S;let lo=m[0],hi=m[0],dl=1e9,dh=1e9;for(const i of m){const b=(((s-i)%N)+N)%N,f=(((i-s)%N)+N)%N;if(b<dl){dl=b;lo=i}if(f<dh){dh=f;hi=i}}if(lo===hi)return sky[lo];return sky[lo]+(sky[hi]-sky[lo])*dl/(dl+dh)}
+function dayPath(m,d){const p=[];for(let t=0;t<1440;t+=10){const[a,e]=sunPos(Date.UTC(2026,m,d,0,t));if(e>0)p.push([a,e])}return p}
+function render(){
+$("g").innerHTML=sky.map((v,i)=>`<button data-i="${i}" class="${v!=null?"on":""}">${i*S}°<br>${v!=null?v+"°":"–"}</button>`).join("");
+const k=sky.filter(v=>v!=null).length;
+if(k<6||lat==null||lon==null||isNaN(lat)||isNaN(lon)){$("out").hidden=true;$("hint").hidden=false;$("hint").textContent=k<6?`Marked ${k} of 6 directions needed${lat==null?", and set your location":""}.`:"Set your location to see the result.";return}
+const ms=[];for(let m=0;m<12;m++){let p=0,v=0;for(let t=0;t<1440;t+=10){const[a,e]=sunPos(Date.UTC(2026,m,15,0,t));if(e>0){p++;if(e>hz(a))v++}}ms.push({p:p/6,v:v/6})}
+const P=ms.reduce((a,x)=>a+x.p,0),V=ms.reduce((a,x)=>a+x.v,0),sc=Math.round(V/P*100);
+$("hint").hidden=true;$("out").hidden=false;$("sc").textContent=sc;
+$("lb").textContent=sc>=80?"Very good sunlight":sc>=60?"Good sunlight":sc>=40?"Moderate sunlight":"Low sunlight";
+$("dt").textContent=`${(V/12).toFixed(1)} h/day on average · June ${ms[5].v.toFixed(1)} h · December ${ms[11].v.toFixed(1)} h`;
+const mx=Math.max(...ms.map(x=>x.p)),L="JFMAMJJASOND";
+$("c1").innerHTML=`<svg viewBox="0 0 360 150">${ms.map((x,i)=>{const X=10+i*28.3,hp=x.p/mx*110,hv=x.v/mx*110;return`<rect x="${X}" y="${125-hp}" width="22" height="${hp}" rx="3" style="fill:var(--pot)"/><rect x="${X}" y="${125-hv}" width="22" height="${hv}" rx="3" style="fill:var(--acc)"/><text x="${X+11}" y="142" text-anchor="middle" font-size="11" style="fill:var(--mut)">${L[i]}</text>`}).join("")}</svg>`;
+const X=a=>10+a/360*340,Y=e=>140-Math.min(Math.max(e,0),80)/80*130;
+let sk2=`${X(0)},140 `;for(let a=0;a<=360;a+=5)sk2+=`${X(a)},${Y(hz(a))} `;sk2+=`${X(360)},140`;
+const line=(p,c)=>`<polyline points="${p.map(q=>X(q[0])+","+Y(q[1])).join(" ")}" fill="none" stroke-width="2.5" style="stroke:${c}"/>`;
+$("c2").innerHTML=`<svg viewBox="0 0 360 160"><rect x="10" y="10" width="340" height="130" rx="6" style="fill:var(--sky)"/>${line(dayPath(11,21),"var(--blu)")}${line(dayPath(2,20),"var(--grn)")}${line(dayPath(5,21),"var(--acc)")}<polygon points="${sk2}" style="fill:var(--blk)"/>${[0,90,180,270,360].map((a,i)=>`<text x="${X(a)}" y="154" text-anchor="middle" font-size="11" style="fill:var(--mut)">${"NESWN"[i]}</text>`).join("")}</svg>`}
+function onOri(e){if(e.beta==null)return;const a=(e.alpha||0)*R,b=e.beta*R,g=e.gamma*R,x=-Math.cos(a)*Math.sin(g)-Math.sin(a)*Math.sin(b)*Math.cos(g),y=-Math.sin(a)*Math.sin(g)+Math.cos(a)*Math.sin(b)*Math.cos(g),z=-Math.cos(b)*Math.cos(g);
+head=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.alpha==null?null:(Math.atan2(x,y)/R+360)%360);tilt=Math.asin(Math.max(-1,Math.min(1,z)))/R;
+if(head!=null)$("hud").textContent=`${Math.round(head)}° ${dirs[Math.round(head/45)%8]} · tilt ${Math.round(tilt)}°`}
+$("go").onclick=async()=>{const M=t=>{$("msg").textContent=t};M("Starting…");let m="";
+try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted")m+="Motion sensors were declined. "}
+addEventListener("ondeviceorientationabsolute"in window?"deviceorientationabsolute":"deviceorientation",onOri,true);m+="Sensors started. "}catch(e){m+="Motion sensors unavailable ("+(e&&e.name||"error")+"). "}
+M(m+"Waiting for camera…");
+try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:"not supported in this view"};const s=await Promise.race([navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false}),new Promise((_,j)=>setTimeout(()=>j({name:"timed out"}),8000))]);$("v").srcObject=s;await $("v").play();m+="Camera on."}catch(e){m+="Camera unavailable ("+(e&&e.name||"error")+"). Try opening this page directly in Safari or Chrome. You can still use the compass and mark the skyline without the preview."}
+M(m)};
+let tm=null;
+function scan(){const v=$("v");if(!v.videoWidth||head==null||tilt==null)return;
+const vw=v.videoWidth,vh=v.videoHeight,W=64,H=Math.max(24,Math.min(128,Math.round(64*vh/vw))),pt=vh>vw,hf=pt?50:66,vf=pt?66:50;
+const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(v,0,0,W,H);const d=x.getImageData(0,0,W,H).data,sk=new Uint8Array(W*H);
+for(let i=0;i<W*H;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2],mx=Math.max(r,g,b),s=mx?(mx-Math.min(r,g,b))/mx:0;sk[i]=(b>r+8&&b>=g-6&&mx>110)||(mx>175&&s<.14)?1:0}
+const bk=Array.from({length:N},()=>[]),ln=[];
+for(let cx=Math.round(W*.1);cx<W*.9;cx++){let row=-1,run=0;for(let y=0;y<H;y++){if(!sk[y*W+cx]){if(++run>=3){row=y-2;break}}else run=0}
+ln[cx]=row;let val;if(row<0){if(tilt>15)continue;val=Math.max(0,tilt-vf/2)}else val=tilt+(.5-row/H)*vf;
+val=Math.min(85,Math.max(0,val));const az=head+(cx/W-.5)*hf;bk[Math.round((((az%360)+360)%360)/S)%N].push(val)}
+bk.forEach((a,i)=>{if(a.length<2)return;a.sort((p,q)=>p-q);const md=a[a.length>>1];sky[i]=Math.round(sky[i]==null?md:sky[i]*.5+md*.5)});
+const m=$("mc"),m2=m.getContext("2d");m.width=W;m.height=H;const im=m2.createImageData(W,H);
+for(let i=0;i<W*H;i++){const k=sk[i]?[120,180,230]:[40,40,40];im.data[i*4]=k[0];im.data[i*4+1]=k[1];im.data[i*4+2]=k[2];im.data[i*4+3]=255}
+ln.forEach((r,cx)=>{if(r>=0){const o=(r*W+cx)*4;im.data[o]=255;im.data[o+1]=60;im.data[o+2]=60}});
+m2.putImageData(im,0,0);render()}
+$("au").onclick=()=>{if(tm){clearInterval(tm);tm=null;$("au").textContent="Auto scan";return}
+if(!$("v").srcObject||head==null){$("msg").textContent="Start the camera and sensors first.";return}
+$("mc").hidden=false;$("aut").hidden=false;$("au").textContent="Stop scan";$("msg").textContent="Scanning. Hold the phone upright, aimed at the horizon, and turn slowly all the way round.";tm=setInterval(scan,300)};
+$("mk").onclick=()=>{if(head==null){$("msg").textContent="No compass reading yet. Start the sensors first, or try the example.";return}sky[Math.round(head/S)%N]=Math.max(0,Math.round(tilt));render()};
+$("g").onclick=e=>{const b=e.target.closest("button");if(b){sky[+b.dataset.i]=null;render()}};
+$("ex").onclick=()=>{sky=sky.map((_,i)=>Math.round(10+20*Math.max(0,Math.cos((i*S-170)*R))));if(lat==null){$("la").value=51.5;$("lo").value=-0.12;lat=51.5;lon=-0.12}render()};
+$("cl").onclick=()=>{sky=Array(N).fill(null);render()};
+$("loc").onclick=()=>{if(!navigator.geolocation){$("msg").textContent="Location unavailable. Enter coordinates instead.";return}
+navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;$("la").value=lat.toFixed(4);$("lo").value=lon.toFixed(4);render()},()=>{$("msg").textContent="Couldn’t get your location. Enter coordinates instead."})};
+$("la").oninput=$("lo").oninput=()=>{lat=parseFloat($("la").value);lon=parseFloat($("lo").value);render()};
+render();
+</script></body></html>
