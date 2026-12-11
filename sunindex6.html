@@ -67,6 +67,7 @@ a{color:inherit}
 </section>
 
 <section id="s2" hidden>
+<div class="c" id="ind" hidden><h2>We can’t see enough sky</h2><p style="margin:6px 0 0">This looks like an indoor scan, so we can’t give a reliable score. Try again outdoors, or from a balcony, garden or open window with a clear view of the sky.</p></div>
 <div class="c big2" id="rs"><svg id="gg" viewBox="0 0 320 190"></svg><div class="hd" id="hd"></div><p id="sm" style="margin:10px 0 0;color:var(--mut)"></p></div>
 <div class="c" id="rm"><h2>Sunlight through the year</h2><div id="mo"></div>
 <div class="lg"><span><i style="background:var(--s1)"></i>Strong</span><span><i style="background:var(--s2)"></i>Moderate</span><span><i style="background:var(--s3)"></i>Weak</span></div>
@@ -81,7 +82,7 @@ a{color:inherit}
 </div>
 <script>
 const $=id=>document.getElementById(id),N=18,S=20,R=Math.PI/180,M=["January","February","March","April","May","June","July","August","September","October","November","December"];
-let sky=Array(N).fill(null),lat=null,lon=null,head=null,tilt=null,tm=null,stream=null,lis=false;
+let fr=0,fs=0,sky=Array(N).fill(null),lat=null,lon=null,head=null,tilt=null,tm=null,stream=null,lis=false;
 const show=n=>["s0","s1","s2"].forEach((id,i)=>$(id).hidden=i!==n);
 function sunPos(d){const jd=d/864e5+2440587.5,n=jd-2451545,L=(280.46+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*R,lm=(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))*R,ep=(23.439-4e-7*n)*R,ra=Math.atan2(Math.cos(ep)*Math.sin(lm),Math.cos(lm)),dc=Math.asin(Math.sin(ep)*Math.sin(lm)),gm=((18.697374558+24.06570982441908*n)%24)*15,H=(gm+lon)*R-ra,la=lat*R,el=Math.asin(Math.sin(la)*Math.sin(dc)+Math.cos(la)*Math.cos(dc)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(la)-Math.tan(dc)*Math.cos(la))/R+180;return[(az%360+360)%360,el/R]}
 function hz(az){const m=[];sky.forEach((v,i)=>{if(v!=null)m.push(i)});if(!m.length)return 0;const s=(((az%360)+360)%360)/S;let lo=m[0],hi=m[0],dl=1e9,dh=1e9;for(const i of m){const b=(((s-i)%N)+N)%N,f=(((i-s)%N)+N)%N;if(b<dl){dl=b;lo=i}if(f<dh){dh=f;hi=i}}if(lo===hi)return sky[lo];return sky[lo]+(sky[hi]-sky[lo])*dl/(dl+dh)}
@@ -95,7 +96,8 @@ if(Math.abs(tilt)>25){hn.textContent=tilt>0?"Lower your phone a little and aim a
 if(!v.videoWidth)return;hn.textContent="Keep turning slowly all the way around.";
 const vw=v.videoWidth,vh=v.videoHeight,W=64,H=Math.max(24,Math.min(128,Math.round(64*vh/vw))),pt=vh>vw,hf=pt?50:66,vf=pt?66:50;
 const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(v,0,0,W,H);const d=x.getImageData(0,0,W,H).data,sk=new Uint8Array(W*H);
-for(let i=0;i<W*H;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2],mx=Math.max(r,g,b),s=mx?(mx-Math.min(r,g,b))/mx:0;sk[i]=(b>r+8&&b>=g-6&&mx>110)||(mx>175&&s<.14)?1:0}
+for(let i=0;i<W*H;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2],mx=Math.max(r,g,b),s=mx?(mx-Math.min(r,g,b))/mx:0;sk[i]=(b>r+8&&b>=g-6&&mx>110)||(mx>190&&s<.12)?1:0}
+const sh=sk.reduce((a,q)=>a+q,0)/(W*H);fr++;if(sh>=.1)fs++;if(sh<.03){hn.textContent="We can’t see much sky. This works outdoors, or from somewhere with an open view of the sky.";return}
 const bk=Array.from({length:N},()=>[]);
 for(let cx=Math.round(W*.1);cx<W*.9;cx++){let row=-1,run=0;for(let y=0;y<H;y++){if(!sk[y*W+cx]){if(++run>=3){row=y-2;break}}else run=0}
 let val;if(row<0){if(tilt>15)continue;val=Math.max(0,tilt-vf/2)}else val=tilt+(.5-row/H)*vf;
@@ -105,7 +107,7 @@ const p=Math.round(sky.filter(q=>q!=null).length/N*100);$("bi").style.width=p+"%
 function gauge(n){const s=n/100,e=[160+130*Math.cos(Math.PI*(1-s)),160-130*Math.sin(Math.PI*(1-s))].map(v=>v.toFixed(1)),rays=[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return`<line x1="${(Math.cos(a)*18).toFixed(1)}" y1="${(Math.sin(a)*18).toFixed(1)}" x2="${(Math.cos(a)*24).toFixed(1)}" y2="${(Math.sin(a)*24).toFixed(1)}"/>`}).join("");
 $("gg").innerHTML=`<path d="M30,160A130,130 0 0 1 290,160" fill="none" stroke-width="16" stroke-linecap="round" style="stroke:var(--line)"/>${n>0?`<path d="M30,160A130,130 0 0 1 ${e[0]},${e[1]}" fill="none" stroke-width="16" stroke-linecap="round" style="stroke:var(--s${band(s)+1})"/>`:""}<g transform="translate(${e[0]},${e[1]})" stroke-width="3" stroke-linecap="round" style="stroke:var(--s1)"><circle r="13" stroke-width="5" style="fill:var(--s1);stroke:var(--bg2)"/>${rays}</g><text x="160" y="150" text-anchor="middle" class="num">${n}</text><text x="160" y="178" text-anchor="middle" font-size="14" style="fill:var(--mut)">out of 100</text>`}
 function band(s){return s>=.7?0:s>=.4?1:2}
-function results(){stop();show(2);const ok=lat!=null&&lon!=null&&!isNaN(lat)&&!isNaN(lon);$("loc").hidden=ok;$("rs").hidden=!ok;$("rm").hidden=!ok;$("rh").hidden=!ok;if(!ok)return;hours(hsel);
+function results(){stop();show(2);const nd=fr>0&&fs/fr<.4;$("ind").hidden=!nd;if(nd){["rs","rm","rh","loc"].forEach(i=>$(i).hidden=true);return}const ok=lat!=null&&lon!=null&&!isNaN(lat)&&!isNaN(lon);$("loc").hidden=ok;$("rs").hidden=!ok;$("rm").hidden=!ok;$("rh").hidden=!ok;if(!ok)return;hours(hsel);
 const ms=[];for(let m=0;m<12;m++){let p=0,v=0;for(let t=0;t<1440;t+=10){const[a,e]=sunPos(Date.UTC(2026,m,15,0,t));if(e>0){p++;if(e>hz(a))v++}}ms.push({p:p/6,v:v/6})}
 const P=ms.reduce((a,x)=>a+x.p,0),V=ms.reduce((a,x)=>a+x.v,0),sh=V/P,mx=Math.max(...ms.map(x=>x.p));
 $("hd").textContent=["Strong","Moderate","Weak"][band(sh)]+" sunlight";gauge(Math.round(sh*100));
@@ -133,7 +135,7 @@ sv.addEventListener("pointermove",ev=>{if(dn||ev.pointerType==="mouse")mv(ev)});
 ["pointerup","pointercancel"].forEach(n=>sv.addEventListener(n,()=>dn=false));
 set(b)}
 document.querySelectorAll(".tg button").forEach(b=>b.onclick=()=>hours(b.dataset.s));
-$("st").onclick=async()=>{sky=Array(N).fill(null);$("er").textContent="";show(1);$("bi").style.width="0%";$("bs").style.left="0%";$("pp").textContent="0%";$("fin").disabled=true;$("hint").textContent="Starting…";
+$("st").onclick=async()=>{sky=Array(N).fill(null);fr=0;fs=0;$("er").textContent="";show(1);$("bi").style.width="0%";$("bs").style.left="0%";$("pp").textContent="0%";$("fin").disabled=true;$("hint").textContent="Starting…";
 try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"&&await DeviceOrientationEvent.requestPermission()!=="granted"){fail("Motion access was declined. Allow it in your browser settings and try again.");return}
 if(!lis){addEventListener("ondeviceorientationabsolute"in window?"deviceorientationabsolute":"deviceorientation",onOri,true);lis=true}}catch(e){fail("Motion sensors aren’t available on this device.");return}
 if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude},()=>{},{timeout:20000});
@@ -142,5 +144,5 @@ tm=setInterval(scan,300)};
 $("fin").onclick=results;$("cx").onclick=()=>{stop();show(0)};$("again").onclick=()=>show(0);
 $("ul").onclick=()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;results()},()=>{})};
 $("la").oninput=$("lo").oninput=()=>{const a=parseFloat($("la").value),b=parseFloat($("lo").value);if(!isNaN(a)&&!isNaN(b)){lat=a;lon=b;results()}};
-$("dm").onclick=e=>{e.preventDefault();sky=sky.map((_,i)=>Math.round(10+20*Math.max(0,Math.cos((i*S-170)*R))));lat=51.5;lon=-0.12;results()};
+$("dm").onclick=e=>{e.preventDefault();sky=sky.map((_,i)=>Math.round(10+20*Math.max(0,Math.cos((i*S-170)*R))));lat=51.5;lon=-0.12;fr=0;fs=0;results()};
 </script></body></html>
