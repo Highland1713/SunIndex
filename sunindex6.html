@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How sunny is this spot?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10243a;--mut:#4f6579;--bg1:#bfe0f5;--bg2:#eaf4fb;--bg3:#fdecc8;--panel:rgba(255,255,255,.74);--line:rgba(16,36,58,.13);--s1:#f2a20c;--s2:#f6d36f;--s3:#86a5c4;--on:#10243a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef4fb;--mut:#a9bbd0;--bg1:#0a1424;--bg2:#12223a;--bg3:#2d2c45;--panel:rgba(24,41,67,.74);--line:rgba(255,255,255,.14);--s1:#f7b733;--s2:#c9a04a;--s3:#6f8fb0;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#eef4fb;--mut:#a9bbd0;--bg1:#0a1424;--bg2:#12223a;--bg3:#2d2c45;--panel:rgba(24,41,67,.74);--line:rgba(255,255,255,.14);--s1:#f7b733;--s2:#c9a04a;--s3:#6f8fb0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);font:17px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:500px;margin:0 auto;padding:20px 18px 32px}
+h1,h2,.hd,.num{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600}
+h1{font-size:34px;line-height:1.1;margin:6px 0 12px;letter-spacing:-.01em}
+h2{font-size:21px;margin:0 0 4px}
+.lead{font-size:18px;color:var(--mut);margin:0 0 18px}
+.m{color:var(--mut);font-size:14px}.er{color:#c0392b;font-weight:600}
+.hero{display:block;width:100%;height:auto;margin-bottom:6px}
+.c{background:var(--panel);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 10px 34px rgba(16,36,58,.09)}
+.c.big2{border-radius:32px;padding:20px 18px 22px;text-align:center}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:11px 20px;cursor:pointer}
+button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+button.p{background:var(--s1);border-color:var(--s1);color:var(--on)}
+button.big{width:100%;padding:16px;font-size:18px;margin-top:6px}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{display:flex;justify-content:space-between;align-items:baseline}
+input{font:inherit;width:120px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink)}
+.st{list-style:none;padding:0;margin:0 0 18px}
+.st li{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.st li:last-child{border:0}
+.st b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--s1);color:var(--on);display:grid;place-items:center;font-size:15px}
+#cam{aspect-ratio:4/3;background:#17212c;border-radius:28px;overflow:hidden;box-shadow:0 10px 34px rgba(16,36,58,.18)}
+#cam video{width:100%;height:100%;object-fit:cover}
+#bar{position:relative;height:10px;background:var(--line);border-radius:6px;margin:16px 8px 14px 0}
+#bi{display:block;height:100%;width:0;background:var(--s1);border-radius:6px;transition:width .3s}
+#bs{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--s1);box-shadow:0 0 0 5px rgba(242,162,12,.28),0 0 18px var(--s1);transition:left .3s}
+.hd{font-size:28px;line-height:1.15;margin:0}
+#gg{display:block;width:100%;max-width:340px;margin:0 auto}
+.num{font-size:70px;fill:var(--ink)}
+#mo{display:flex;gap:6px;align-items:flex-end;height:120px;margin-top:14px}
+.bc{flex:1;text-align:center;font-size:12px;color:var(--mut)}.bb{border-radius:8px;margin-bottom:5px}
+.lg span{display:inline-block;margin:10px 14px 0 0;font-size:13px;color:var(--mut)}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+#hr{margin-top:6px}
+.tg{margin:10px 0 2px}.tg button{padding:8px 16px;font-size:14px}.tg button.on{background:var(--s1);border-color:var(--s1);color:var(--on)}
+a{color:inherit}
+</style></head><body><div class="w">
+
+<section id="s0">
+<svg class="hero" viewBox="0 0 360 130" aria-hidden="true"><path d="M30,122 Q180,-42 330,122" fill="none" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" style="stroke:var(--s2)"/><line x1="10" y1="122" x2="350" y2="122" stroke-width="2" style="stroke:var(--line)"/><g transform="translate(180,40)" stroke-width="4" stroke-linecap="round" style="stroke:var(--s1)"><circle r="15" style="fill:var(--s1)" stroke="none"/><line x1="20" y1="0" x2="28" y2="0"/><line x1="14.1" y1="14.1" x2="19.8" y2="19.8"/><line x1="0" y1="20" x2="0" y2="28"/><line x1="-14.1" y1="14.1" x2="-19.8" y2="19.8"/><line x1="-20" y1="0" x2="-28" y2="0"/><line x1="-14.1" y1="-14.1" x2="-19.8" y2="-19.8"/><line x1="0" y1="-20" x2="0" y2="-28"/><line x1="14.1" y1="-14.1" x2="19.8" y2="-19.8"/></g></svg>
+<h1>How sunny is this spot?</h1>
+<p class="lead">Turn slowly on the spot. It’s a quick scan. We’ll show how much direct sun it gets, by month and by hour.</p>
+<div class="c"><ol class="st"><li><b>1</b>Stand where you want to measure</li><li><b>2</b>Hold your phone upright</li><li><b>3</b>Turn slowly all the way around</li></ol>
+<p class="er" id="er"></p>
+<button class="p big" id="st">Start scan</button></div>
+<p class="m">We’ll ask for your camera, motion and location. Nothing is uploaded; it all runs on your phone.</p>
+</section>
+
+<section id="s1" hidden>
+<div id="cam"><video id="v" playsinline muted></video></div>
+<div class="c"><div class="sp"><h2>Scanning</h2><h2 id="pp">0%</h2></div>
+<div id="bar"><i id="bi"></i><b id="bs"></b></div>
+<p id="hint" style="margin:0 0 14px"></p>
+<div class="r"><button id="fin" disabled>Finish early</button><button id="cx">Cancel</button></div></div>
+</section>
+
+<section id="s2" hidden>
+<div class="c big2" id="rs"><svg id="gg" viewBox="0 0 320 190"></svg><div class="hd" id="hd"></div><p id="sm" style="margin:10px 0 0;color:var(--mut)"></p></div>
+<div class="c" id="rm"><h2>Sunlight through the year</h2><div id="mo"></div>
+<div class="lg"><span><i style="background:var(--s1)"></i>Strong</span><span><i style="background:var(--s2)"></i>Moderate</span><span><i style="background:var(--s3)"></i>Weak</span></div>
+<p class="m" style="margin:10px 0 0">Taller bars mean more hours of direct sun. Strong means sun for most of the daylight.</p></div>
+<div class="c" id="rh"><h2>Sunlight through the day</h2><div class="r tg"><button data-s="y" class="on">Whole year</button><button data-s="6">June</button><button data-s="12">December</button></div><div id="hr"></div><p id="hs" style="margin:8px 0 4px;font-weight:600"></p><p class="m" style="margin:0">Tap or drag along the curve to check any time of day. 100% means sun for the whole hour. Times are your phone’s local time.</p></div>
+<div class="c" id="loc" hidden><p style="margin-top:0">We couldn’t get your location. Allow location access, or enter it here.</p>
+<div class="r"><button id="ul">Use my location</button><input id="la" type="number" step="any" placeholder="Latitude"><input id="lo" type="number" step="any" placeholder="Longitude"></div></div>
+<button class="p big" id="again">Scan again</button>
+</section>
+
+<p class="m" style="margin-top:22px">An estimate for a clear day, based on the skyline you scanned. Results can be a little out depending on your phone’s compass and camera. <a href="#" id="dm">Try a demo</a></p>
+</div>
+<script>
+const $=id=>document.getElementById(id),N=18,S=20,R=Math.PI/180,M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+let sky=Array(N).fill(null),lat=null,lon=null,head=null,tilt=null,tm=null,stream=null,lis=false;
+const show=n=>["s0","s1","s2"].forEach((id,i)=>$(id).hidden=i!==n);
+function sunPos(d){const jd=d/864e5+2440587.5,n=jd-2451545,L=(280.46+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*R,lm=(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))*R,ep=(23.439-4e-7*n)*R,ra=Math.atan2(Math.cos(ep)*Math.sin(lm),Math.cos(lm)),dc=Math.asin(Math.sin(ep)*Math.sin(lm)),gm=((18.697374558+24.06570982441908*n)%24)*15,H=(gm+lon)*R-ra,la=lat*R,el=Math.asin(Math.sin(la)*Math.sin(dc)+Math.cos(la)*Math.cos(dc)*Math.cos(H)),az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(la)-Math.tan(dc)*Math.cos(la))/R+180;return[(az%360+360)%360,el/R]}
+function hz(az){const m=[];sky.forEach((v,i)=>{if(v!=null)m.push(i)});if(!m.length)return 0;const s=(((az%360)+360)%360)/S;let lo=m[0],hi=m[0],dl=1e9,dh=1e9;for(const i of m){const b=(((s-i)%N)+N)%N,f=(((i-s)%N)+N)%N;if(b<dl){dl=b;lo=i}if(f<dh){dh=f;hi=i}}if(lo===hi)return sky[lo];return sky[lo]+(sky[hi]-sky[lo])*dl/(dl+dh)}
+function onOri(e){if(e.beta==null)return;const a=(e.alpha||0)*R,b=e.beta*R,g=e.gamma*R,x=-Math.cos(a)*Math.sin(g)-Math.sin(a)*Math.sin(b)*Math.cos(g),y=-Math.sin(a)*Math.sin(g)+Math.cos(a)*Math.sin(b)*Math.cos(g),z=-Math.cos(b)*Math.cos(g);
+head=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.alpha==null?null:(Math.atan2(x,y)/R+360)%360);tilt=Math.asin(Math.max(-1,Math.min(1,z)))/R}
+function stop(){clearInterval(tm);tm=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function fail(t){stop();show(0);$("er").textContent=t}
+function scan(){const v=$("v"),hn=$("hint");
+if(head==null||tilt==null){hn.textContent="Waiting for your phone’s compass…";return}
+if(Math.abs(tilt)>25){hn.textContent=tilt>0?"Lower your phone a little and aim at the horizon.":"Raise your phone a little and aim at the horizon.";return}
+if(!v.videoWidth)return;hn.textContent="Keep turning slowly all the way around.";
+const vw=v.videoWidth,vh=v.videoHeight,W=64,H=Math.max(24,Math.min(128,Math.round(64*vh/vw))),pt=vh>vw,hf=pt?50:66,vf=pt?66:50;
+const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(v,0,0,W,H);const d=x.getImageData(0,0,W,H).data,sk=new Uint8Array(W*H);
+for(let i=0;i<W*H;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2],mx=Math.max(r,g,b),s=mx?(mx-Math.min(r,g,b))/mx:0;sk[i]=(b>r+8&&b>=g-6&&mx>110)||(mx>175&&s<.14)?1:0}
+const bk=Array.from({length:N},()=>[]);
+for(let cx=Math.round(W*.1);cx<W*.9;cx++){let row=-1,run=0;for(let y=0;y<H;y++){if(!sk[y*W+cx]){if(++run>=3){row=y-2;break}}else run=0}
+let val;if(row<0){if(tilt>15)continue;val=Math.max(0,tilt-vf/2)}else val=tilt+(.5-row/H)*vf;
+val=Math.min(85,Math.max(0,val));const az=head+(cx/W-.5)*hf;bk[Math.round((((az%360)+360)%360)/S)%N].push(val)}
+bk.forEach((a,i)=>{if(a.length<2)return;a.sort((p,q)=>p-q);const md=a[a.length>>1];sky[i]=Math.round(sky[i]==null?md:sky[i]*.5+md*.5)});
+const p=Math.round(sky.filter(q=>q!=null).length/N*100);$("bi").style.width=p+"%";$("bs").style.left=p+"%";$("pp").textContent=p+"%";$("fin").disabled=p<60;if(p>=95)results()}
+function gauge(n){const s=n/100,e=[160+130*Math.cos(Math.PI*(1-s)),160-130*Math.sin(Math.PI*(1-s))].map(v=>v.toFixed(1)),rays=[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return`<line x1="${(Math.cos(a)*18).toFixed(1)}" y1="${(Math.sin(a)*18).toFixed(1)}" x2="${(Math.cos(a)*24).toFixed(1)}" y2="${(Math.sin(a)*24).toFixed(1)}"/>`}).join("");
+$("gg").innerHTML=`<path d="M30,160A130,130 0 0 1 290,160" fill="none" stroke-width="16" stroke-linecap="round" style="stroke:var(--line)"/>${n>0?`<path d="M30,160A130,130 0 0 1 ${e[0]},${e[1]}" fill="none" stroke-width="16" stroke-linecap="round" style="stroke:var(--s${band(s)+1})"/>`:""}<g transform="translate(${e[0]},${e[1]})" stroke-width="3" stroke-linecap="round" style="stroke:var(--s1)"><circle r="13" stroke-width="5" style="fill:var(--s1);stroke:var(--bg2)"/>${rays}</g><text x="160" y="150" text-anchor="middle" class="num">${n}</text><text x="160" y="178" text-anchor="middle" font-size="14" style="fill:var(--mut)">out of 100</text>`}
+function band(s){return s>=.7?0:s>=.4?1:2}
+function results(){stop();show(2);const ok=lat!=null&&lon!=null&&!isNaN(lat)&&!isNaN(lon);$("loc").hidden=ok;$("rs").hidden=!ok;$("rm").hidden=!ok;$("rh").hidden=!ok;if(!ok)return;hours(hsel);
+const ms=[];for(let m=0;m<12;m++){let p=0,v=0;for(let t=0;t<1440;t+=10){const[a,e]=sunPos(Date.UTC(2026,m,15,0,t));if(e>0){p++;if(e>hz(a))v++}}ms.push({p:p/6,v:v/6})}
+const P=ms.reduce((a,x)=>a+x.p,0),V=ms.reduce((a,x)=>a+x.v,0),sh=V/P,mx=Math.max(...ms.map(x=>x.p));
+$("hd").textContent=["Strong","Moderate","Weak"][band(sh)]+" sunlight";gauge(Math.round(sh*100));
+let bi=0,wi=0;ms.forEach((x,i)=>{if(x.v>ms[bi].v)bi=i;if(x.v<ms[wi].v)wi=i});
+$("sm").textContent=`About ${(V/12).toFixed(1)} hours of direct sun a day on average. Sunniest in ${M[bi]} (${ms[bi].v.toFixed(1)} hours a day) and dimmest in ${M[wi]} (${ms[wi].v.toFixed(1)} hours a day).`;
+$("mo").innerHTML=ms.map((x,i)=>`<div class="bc"><div class="bb" style="height:${Math.max(3,x.v/mx*95)}px;background:var(--s${band(x.p?x.v/x.p:0)+1})"></div>${M[i][0]}</div>`).join("")}
+let hsel="y";
+function hours(k){hsel=k;document.querySelectorAll(".tg button").forEach(b=>b.classList.toggle("on",b.dataset.s===k));
+const mo=k==="y"?[0,1,2,3,4,5,6,7,8,9,10,11]:[+k-1],hs=[];
+for(let h=0;h<24;h++){let t=0,v=0,p=0;for(const m of mo)for(let q=0;q<60;q+=10){const[a,e]=sunPos(new Date(2026,m,15,h,q).getTime());t++;if(e>0){p++;if(e>hz(a))v++}}if(p)hs.push({h,f:v/t})}
+const b=hs.reduce((a,x)=>x.f>a.f?x:a,hs[0]),pd=n=>String(n).padStart(2,"0");
+if(!b||b.f<=0){$("hr").innerHTML="";$("hs").textContent="No direct sun reaches this spot in this period.";return}
+const x0=hs[0].h,x1=hs[hs.length-1].h+1,X=h=>14+(h-x0)/(x1-x0)*332,Y=f=>135-f*105,P=[[x0,0],...hs.map(x=>[x.h+.5,x.f]),[x1,0]].map(q=>[X(q[0]),Y(q[1])]);
+let d=`M${P[0][0]},${P[0][1]}`;for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],p=P[i],q=P[i+1],z=P[i+2]||q,cl=y=>Math.min(135,Math.max(30,y));d+=`C${p[0]+(q[0]-a[0])/6},${cl(p[1]+(q[1]-a[1])/6)} ${q[0]-(z[0]-p[0])/6},${cl(q[1]-(z[1]-p[1])/6)} ${q[0]},${q[1]}`}
+let tk="",rays="";for(let h=Math.ceil(x0/3)*3;h<=x1;h+=3)tk+=`<text x="${X(h)}" y="156" text-anchor="middle" font-size="11" style="fill:var(--mut)">${pd(h)}</text>`;
+for(let i=0;i<8;i++){const a=i*Math.PI/4;rays+=`<line x1="${(Math.cos(a)*9.5).toFixed(1)}" y1="${(Math.sin(a)*9.5).toFixed(1)}" x2="${(Math.cos(a)*14).toFixed(1)}" y2="${(Math.sin(a)*14).toFixed(1)}"/>`}
+$("hr").innerHTML=`<svg viewBox="0 0 360 165" style="display:block;touch-action:pan-y;cursor:pointer"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--s1);stop-opacity:.05"/></linearGradient></defs><rect width="360" height="165" fill="transparent"/><line x1="14" y1="135" x2="346" y2="135" style="stroke:var(--line)" stroke-width="2"/><path d="${d}L${X(x1)},135L${X(x0)},135Z" fill="url(#gr)"/><path d="${d}" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--s1)"/><line id="vl" y2="135" stroke-width="1.5" stroke-dasharray="3 4" style="stroke:var(--s1);opacity:.6"/><g id="sn" stroke-width="2" stroke-linecap="round" style="fill:var(--s1);stroke:var(--s1)"><circle r="6.5" stroke="none"/>${rays}</g><text id="tl" font-size="12" font-weight="600" style="fill:var(--ink)"></text>${tk}</svg>`;
+const sv=$("hr").firstChild;let dn=false;
+const set=e=>{const px=X(e.h+.5),py=Y(e.f),v=$("vl"),t=$("tl");$("sn").setAttribute("transform",`translate(${px},${py})`);v.setAttribute("x1",px);v.setAttribute("x2",px);v.setAttribute("y1",py+14);
+t.setAttribute("x",px);t.setAttribute("y",Math.max(14,py-24));t.setAttribute("text-anchor",px<70?"start":px>290?"end":"middle");t.textContent=`${pd(e.h)}:00 · ${Math.round(e.f*100)}%`;
+$("hs").textContent=`${pd(e.h)}:00 to ${pd((e.h+1)%24)}:00: direct sun about ${Math.round(e.f*100)}% of the time${e===b?" (the sunniest hour)":""}.`};
+const mv=ev=>{const r=sv.getBoundingClientRect(),h=Math.floor(x0+((ev.clientX-r.left)/r.width*360-14)/332*(x1-x0));set(hs.find(q=>q.h===h)||hs.reduce((a,q)=>Math.abs(q.h-h)<Math.abs(a.h-h)?q:a,hs[0]))};
+sv.addEventListener("pointerdown",ev=>{dn=true;try{sv.setPointerCapture(ev.pointerId)}catch(_){}mv(ev)});
+sv.addEventListener("pointermove",ev=>{if(dn||ev.pointerType==="mouse")mv(ev)});
+["pointerup","pointercancel"].forEach(n=>sv.addEventListener(n,()=>dn=false));
+set(b)}
+document.querySelectorAll(".tg button").forEach(b=>b.onclick=()=>hours(b.dataset.s));
+$("st").onclick=async()=>{sky=Array(N).fill(null);$("er").textContent="";show(1);$("bi").style.width="0%";$("bs").style.left="0%";$("pp").textContent="0%";$("fin").disabled=true;$("hint").textContent="Starting…";
+try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"&&await DeviceOrientationEvent.requestPermission()!=="granted"){fail("Motion access was declined. Allow it in your browser settings and try again.");return}
+if(!lis){addEventListener("ondeviceorientationabsolute"in window?"deviceorientationabsolute":"deviceorientation",onOri,true);lis=true}}catch(e){fail("Motion sensors aren’t available on this device.");return}
+if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude},()=>{},{timeout:20000});
+try{stream=await Promise.race([navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false}),new Promise((_,j)=>setTimeout(()=>j(0),10000))]);$("v").srcObject=stream;await $("v").play()}catch(e){fail("We couldn’t open your camera. Open this page in Chrome or Safari and allow camera access.");return}
+tm=setInterval(scan,300)};
+$("fin").onclick=results;$("cx").onclick=()=>{stop();show(0)};$("again").onclick=()=>show(0);
+$("ul").onclick=()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;results()},()=>{})};
+$("la").oninput=$("lo").oninput=()=>{const a=parseFloat($("la").value),b=parseFloat($("lo").value);if(!isNaN(a)&&!isNaN(b)){lat=a;lon=b;results()}};
+$("dm").onclick=e=>{e.preventDefault();sky=sky.map((_,i)=>Math.round(10+20*Math.max(0,Math.cos((i*S-170)*R))));lat=51.5;lon=-0.12;results()};
+</script></body></html>
